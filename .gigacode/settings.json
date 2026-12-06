@@ -21,7 +21,8 @@
       "Bash(gh *)",
       "Bash(mv *)",
       "Bash(cargo metadata *)",
-      "Bash(git *)"
+      "Bash(git *)",
+      "Bash(mkdir *)"
     ]
   },
   "$version": 4

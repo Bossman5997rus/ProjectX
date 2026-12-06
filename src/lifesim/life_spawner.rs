@@ -38,15 +38,17 @@ pub fn spawn(world: &mut LifeWorld, level: &LevelData, rules: &LifeGenerationRul
             if npcs.len() >= count as usize {
                 break;
             }
+            // Получаем ID до заимствования world
+            let npc_id = world.next_npc_id;
             if let Some(npc) = spawn_npc_at(
                 world.world_mut(),
                 level,
                 x as i32,
                 y as i32,
-                world.next_npc_id,
+                npc_id,
             ) {
+                world.add_npc(npc.clone());
                 npcs.push(npc);
-                world.add_npc(npc);
             }
         }
     }

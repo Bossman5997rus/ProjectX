@@ -52,6 +52,7 @@ impl SkillRegistry {
 mod tests {
     use super::*;
     use crate::skillsys::def::Effect;
+    use std::collections::HashSet;
 
     #[test]
     fn test_new_empty() {

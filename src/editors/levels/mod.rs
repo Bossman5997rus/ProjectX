@@ -31,9 +31,10 @@ impl LevelEditor {
 
     /// Сохранить уровень.
     pub fn save(&self) -> Result<Vec<u8>, serde_json::Error> {
-        self.current_level.as_ref()
-            .map(|level| level.to_bytes())
-            .map(|opt| opt.unwrap_or_default())
+        match self.current_level.as_ref() {
+            Some(level) => level.to_bytes().map(|bytes| bytes.unwrap_or_default()),
+            None => Ok(Vec::new()),
+        }
     }
 
     /// Загрузить уровень из байтов.

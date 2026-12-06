@@ -77,8 +77,8 @@ impl LevelGen {
                 return true;
             }
 
-            let cx = (current % data.width) as i32;
-            let cy = (current / data.width) as i32;
+            let cx = (current % data.width as usize) as i32;
+            let cy = (current / data.width as usize) as i32;
 
             // 4 направления
             let directions = [(0, 1), (0, -1), (1, 0), (-1, 0)];

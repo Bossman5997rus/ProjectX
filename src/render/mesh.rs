@@ -1,5 +1,5 @@
 /// Геометрический меш.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Mesh {
     /// Вершины: (x, y, z)
     pub vertices: Vec<[f32; 3]>,

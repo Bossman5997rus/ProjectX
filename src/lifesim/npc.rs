@@ -13,6 +13,7 @@ pub enum NpcState {
 }
 
 /// NPC: сущность с потребностями и поведением.
+#[derive(Debug, Clone)]
 pub struct Npc {
     /// Уникальный ID.
     pub id: u64,

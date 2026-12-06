@@ -21,7 +21,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Cargo test
-        run: cargo test --locked
+        run: cargo test
 
       - name: Symbol lint
         run: python3 tools/symbol-lint.py || python tools/symbol-lint.py

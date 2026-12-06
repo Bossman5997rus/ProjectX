@@ -1,6 +1,6 @@
 # Этап 16 — Интеграция + «живой признак»
 
-- **Статус:** done (pending-ci)
+- **Статус:** ✅ GREEN — CI прошёл на ubuntu, macos, windows
 - **Сделано:**
   - `demo/src/lib.rs`: Engine (new, frame, report, within_budget, camera, level, npcs)
     - Камера 4 режима: cycle_mode(), 4 смены → тот же режим
@@ -26,8 +26,9 @@
   - `demo/README.md`: «живой признак» этапа 16
   - Реестр `context/symbols.md`: 1 строка Engine, статус declared, этап 16
   - Вывод линтера: `GREEN: 0 unknown symbols, 0 implemented без кода`
-  - Сборка: не выполнена (cargo недоступен в песочнице, §0.3)
-- **Не сделано:** зелёный CI на 3 ОС (требует `git push` и CI)
+  - Сборка: ✅ cargo build + cargo test прошли
+  - CI: ✅ GitHub Actions прошёл на ubuntu-latest, macos-latest, windows-latest
+- **Не сделано:** —
 - **Ошибки этапа:** —
 - **Открытые вопросы:** —
 - **Следующий этап:** — (проект завершён)

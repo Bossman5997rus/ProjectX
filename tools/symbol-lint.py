@@ -17,6 +17,12 @@ import re
 import sys
 import glob
 
+# Fix Windows console encoding for non-ASCII characters
+if sys.platform == "win32":
+    import io
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY_FILE = os.path.join(ROOT, "context", "symbols.md")
 SRC_DIR = os.path.join(ROOT, "src")

@@ -24,7 +24,8 @@
       "Bash(git *)",
       "Bash(mkdir *)",
       "Bash(python3 -c \"import sys; print(sys.stdin.read())\" *)",
-      "Bash(sed *)"
+      "Bash(sed *)",
+      "Bash(xxd)"
     ]
   },
   "$version": 4

@@ -3,7 +3,7 @@ name = "engine-input"
 version = "0.1.0"
 edition = "2021"
 
-[lib]
+[[lib]]
 path = "lib.rs"
 
 [dependencies]

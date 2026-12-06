@@ -59,7 +59,7 @@ impl ModelEditor {
     /// Экспорт→валидатор→рантайм блоб.
     pub fn export(&self) -> Result<Vec<u8>, serde_json::Error> {
         match self.current_model.as_ref() {
-            Some(model) => model.to_bytes().map(|bytes| bytes.unwrap_or_default()),
+            Some(model) => model.to_bytes(),
             None => Ok(Vec::new()),
         }
     }

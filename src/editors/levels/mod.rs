@@ -32,7 +32,7 @@ impl LevelEditor {
     /// Сохранить уровень.
     pub fn save(&self) -> Result<Vec<u8>, serde_json::Error> {
         match self.current_level.as_ref() {
-            Some(level) => level.to_bytes().map(|bytes| bytes.unwrap_or_default()),
+            Some(level) => level.to_bytes(),
             None => Ok(Vec::new()),
         }
     }

@@ -32,10 +32,11 @@ impl FileSystem {
 
     /// Получить список файлов в директории.
     pub fn list(&self, path: &str) -> Result<Vec<String>, std::io::Error> {
-        std::fs::read_dir(path)?
+        let entries: Vec<String> = std::fs::read_dir(path)?
             .filter_map(|entry| entry.ok())
             .map(|entry| entry.file_name().to_string_lossy().to_string())
-            .collect()
+            .collect();
+        Ok(entries)
     }
 
     /// Создать директорию.

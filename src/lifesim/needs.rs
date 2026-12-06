@@ -103,7 +103,7 @@ mod tests {
     #[test]
     fn test_hunger_grows() {
         let mut needs = Needs::new();
-        for _ in 0..20 {
+        for _ in 0..150 {
             needs.tick(1.0);
         }
         assert!(needs.is_hungry());

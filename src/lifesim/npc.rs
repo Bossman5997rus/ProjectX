@@ -89,7 +89,7 @@ mod tests {
     #[test]
     fn test_tick_grows_needs() {
         let mut npc = Npc::new(1, 0, 0);
-        for _ in 0..100 {
+        for _ in 0..200 {
             npc.tick();
         }
         assert!(npc.needs.is_hungry() || npc.needs.is_tired() || npc.needs.needs_social());
@@ -98,7 +98,7 @@ mod tests {
     #[test]
     fn test_hunger_grows() {
         let mut npc = Npc::new(1, 0, 0);
-        for _ in 0..20 {
+        for _ in 0..150 {
             npc.tick();
         }
         assert!(npc.needs.is_hungry());

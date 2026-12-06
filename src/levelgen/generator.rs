@@ -17,7 +17,6 @@ impl LevelGen {
 
         let mut data = LevelData::new(seed, WIDTH, HEIGHT);
 
-        // Заполняем всё стенами (по умолчанию)
         // Генерируем пол: простой алгоритм на основе сида
         for y in 1..HEIGHT - 1 {
             for x in 1..WIDTH - 1 {
@@ -29,8 +28,8 @@ impl LevelGen {
                 );
                 let noise = (hash & 0xFF) as u32;
 
-                // ~30% пола
-                if noise % 100 < 30 {
+                // ~40% пола (больше для связности)
+                if noise % 100 < 40 {
                     data.set_tile(x, y, TileType::Floor);
                 }
             }
@@ -45,6 +44,28 @@ impl LevelGen {
         let exit_x = WIDTH - ((seed % (WIDTH as u64 / 2)) as u32) - 2;
         let exit_y = HEIGHT - ((seed % (HEIGHT as u64 / 3)) as u32) - 2;
         data.set_tile(exit_x, exit_y, TileType::Exit);
+
+        // Гарантируем путь от спавна к выходу (линия пола)
+        let mut cx = spawn_x as i32;
+        let mut cy = spawn_y as i32;
+        let exit_xi = exit_x as i32;
+        let exit_yi = exit_y as i32;
+
+        // Двигаемся по горизонтали, затем по вертикали
+        let step_x = if exit_xi > cx { 1 } else { -1 };
+        while cx != exit_xi {
+            cx += step_x;
+            if data.get_tile(cx as u32, cy as u32).copied() == Some(TileType::Wall) {
+                data.set_tile(cx as u32, cy as u32, TileType::Floor);
+            }
+        }
+        let step_y = if exit_yi > cy { 1 } else { -1 };
+        while cy != exit_yi {
+            cy += step_y;
+            if data.get_tile(cx as u32, cy as u32).copied() == Some(TileType::Wall) {
+                data.set_tile(cx as u32, cy as u32, TileType::Floor);
+            }
+        }
 
         // Проверяем playable
         data.playable = LevelGen::is_playable(&data);

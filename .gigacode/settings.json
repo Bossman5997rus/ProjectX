@@ -25,7 +25,8 @@
       "Bash(mkdir *)",
       "Bash(python3 -c \"import sys; print(sys.stdin.read())\" *)",
       "Bash(sed *)",
-      "Bash(xxd)"
+      "Bash(xxd)",
+      "Bash(find *)"
     ]
   },
   "$version": 4

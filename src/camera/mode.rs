@@ -14,19 +14,19 @@ pub enum CameraMode {
 
 impl CameraMode {
     /// Получить проекцию для режима.
-    pub fn projection(&self, width: f32, height: f32) -> engine_render::CameraProjection {
+    pub fn projection(&self, width: f32, height: f32) -> crate::render::CameraProjection {
         match self {
             CameraMode::FirstPerson => {
-                engine_render::CameraProjection::perspective_3d(1.0, width / height, 0.1, 1000.0)
+                crate::render::CameraProjection::perspective_3d(1.0, width / height, 0.1, 1000.0)
             }
             CameraMode::ThirdPerson => {
-                engine_render::CameraProjection::perspective_3d(0.8, width / height, 0.1, 1000.0)
+                crate::render::CameraProjection::perspective_3d(0.8, width / height, 0.1, 1000.0)
             }
             CameraMode::TopDown => {
-                engine_render::CameraProjection::ortho_2d(width, height)
+                crate::render::CameraProjection::ortho_2d(width, height)
             }
             CameraMode::SideView => {
-                engine_render::CameraProjection::ortho_2d(width, height)
+                crate::render::CameraProjection::ortho_2d(width, height)
             }
         }
     }
@@ -61,7 +61,7 @@ mod tests {
         let mode = CameraMode::FirstPerson;
         let proj = mode.projection(800.0, 600.0);
         match proj {
-            engine_render::CameraProjection::Perspective3D { fov, .. } => {
+            crate::render::CameraProjection::Perspective3D { fov, .. } => {
                 assert_eq!(fov, 1.0);
             }
             _ => panic!("expected Perspective3D for FirstPerson"),
@@ -73,7 +73,7 @@ mod tests {
         let mode = CameraMode::TopDown;
         let proj = mode.projection(800.0, 600.0);
         match proj {
-            engine_render::CameraProjection::Ortho2D { .. } => {}
+            crate::render::CameraProjection::Ortho2D { .. } => {}
             _ => panic!("expected Ortho2D for TopDown"),
         }
     }

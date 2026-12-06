@@ -2,7 +2,7 @@
 /// Смена режима НЕ пересоздаёт сцену — через CameraProjection контракта Render.
 
 use crate::camera::mode::CameraMode;
-use engine_render::CameraProjection;
+use crate::render::CameraProjection;
 
 /// Камера: позиция + режим + проекция.
 pub struct CameraController {

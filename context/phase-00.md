@@ -1,0 +1,22 @@
+# Этап 0 — Каркас и правила
+
+- **Статус:** done (факт: вывод линтера GREEN)
+- **Сделано:**
+  - Создано дерево репозитория §2 (63 файла)
+  - Созданы файлы приложения B: RULES.md, README.md, Cargo.toml, plan/STAGES.md
+  - context/phase-00.md, phase-01.md, symbols.md
+  - agents/{coordinator,core,render,input,camera,worldsim,lifesim,progression,skillsys,levelgen,editors,platform,perf}.md
+  - docs/ADR-001..005.md
+  - backlog/README.md, contract-request-template.md, bug-template.md
+  - errors/README.md, ERR-TEMPLATE.md
+  - src/core/{mod,scene}.rs + Cargo.toml; OWNER.md для всех зон
+  - tests/contract/core/scene.rs
+  - tools/symbol-lint.py
+  - .github/workflows/ci.yml (matrix: ubuntu/macos/windows)
+  - demo/README.md
+  - Вывод линтера: `GREEN: 0 unknown symbols, 0 implemented без кода`
+  - Реестр baseline пуст
+- **Не сделано:** —
+- **Ошибки этапа:** —
+- **Открытые вопросы:** —
+- **Следующий этап:** 1, запуск: `этап 1: выполни и закрой`

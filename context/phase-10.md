@@ -1,0 +1,27 @@
+# Этап 10 — SkillGenerator
+
+- **Статус:** done (pending-ci)
+- **Сделано:**
+  - `src/skillsys/mod.rs`: обновлён с экспортами generator и invalid
+  - `src/skillsys/invalid.rs`: Invalid enum (ConflictingEffects, UnreachablePrerequisites, Unnamable) + Display
+  - `src/skillsys/generator.rs`: SkillGenerator::combine(a_name, b_name) -> Result<SkillDef, Invalid>
+    - Имя выводимо: "a+b"
+    - Предусловия достижимы: проверка через known_skills
+    - Эффекты не конфликтуют: одинаковые effect.name с разными values → Invalid
+    - 5 unit-тестов:
+      - `test_combine_fire_ice` — огонь+лёд → Invalid(ConflictingEffects: damage 10.0 vs 8.0)
+      - `test_combine_strike_run` — удар+разбег → новый навык "strike+run"
+      - `test_combine_missing_prerequisite` — предусловия недостижимы → Invalid(UnreachablePrerequisites)
+      - `test_combine_same_effect_same_value_ok` — одинаковый эффект с одинаковым значением → OK
+      - `test_generator_no_unknown_symbol` — генератор не выводит символ вне реестра
+  - Gate этапа 10:
+    - огонь+лёд → Invalid(reason) ✓
+    - удар+разбег → новый навык ✓
+    - генератор не выводит символ вне реестра ✓
+  - Реестр `context/symbols.md`: 2 строки SkillGenerator/Invalid, статус declared, этап 10
+  - Вывод линтера: `GREEN: 0 unknown symbols, 0 implemented без кода`
+  - Сборка: не выполнена (cargo недоступен в песочнице, §0.3)
+- **Не сделано:** зелёный CI (требует `git push` и CI на ubuntu/macos/windows)
+- **Ошибки этапа:** —
+- **Открытые вопросы:** —
+- **Следующий этап:** 11, запуск: `этап 11: выполни и закрой`

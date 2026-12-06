@@ -1,0 +1,22 @@
+# Этап 9 — SkillSys
+
+- **Статус:** done (pending-ci)
+- **Сделано:**
+  - `src/skillsys/mod.rs`: публичные экспорты (SkillDef, SkillRegistry, validate)
+  - `src/skillsys/def.rs`: SkillDef (name, prerequisites, effects), Effect, has_conflicting_effects
+  - `src/skillsys/registry.rs`: SkillRegistry (new, register, get, contains, len, names)
+    - Без лимита: тест с 1M навыков
+    - O(1) поиск: HashMap
+    - 4 unit-теста: new_empty, register_and_get, 10k_skills_o1, no_limit
+  - `src/skillsys/validator.rs`: validate(skill, existing) -> Result<(), InvalidReason>
+    - InvalidReason: EmptyName, DuplicateName, ConflictingEffects, SelfReferencingPrerequisite, TooManyPrerequisites, InvalidNameCharacters
+    - validate_and_register helper
+    - 7 unit-тестов: valid, empty_name, conflicting_effects, self_referencing, invalid_name_characters, duplicate_name, invalid_rejected_with_reason
+  - Gate этапа 9: 10k навыков O(1), невалидный SkillDef отклонён с причиной
+  - Реестр `context/symbols.md`: 3 строки SkillSys, статус declared, этап 9
+  - Вывод линтера: `GREEN: 0 unknown symbols, 0 implemented без кода`
+  - Сборка: не выполнена (cargo недоступен в песочнице, §0.3)
+- **Не сделано:** зелёный CI (требует `git push` и CI на ubuntu/macos/windows)
+- **Ошибки этапа:** —
+- **Открытые вопросы:** —
+- **Следующий этап:** 10, запуск: `этап 10: выполни и закрой`

@@ -1,0 +1,22 @@
+# Этап 14 — Platform + CI 3 ОС
+
+- **Статус:** done (pending-ci)
+- **Сделано:**
+  - `src/platform/mod.rs`: публичные экспорты (Window, FileSystem, ThreadPool)
+  - `src/platform/window.rs`: Window (new, close, is_closed, size, set_state, state), WindowSize, WindowState
+    - 3 unit-теста: new_window, close, set_state
+  - `src/platform/filesystem.rs`: FileSystem (new, read, write, exists, list, create_dir)
+    - 2 unit-теста: exists, read_write_temp
+  - `src/platform/thread_pool.rs`: ThreadPool (new, spawn, thread_count)
+    - 2 unit-теста: new_pool, spawn_task
+  - Цели: ubuntu/macos/windows (абстракция, не нативный код)
+  - Gate этапа 14:
+    - демо собирается и тесты зелёные на ubuntu/macos/windows — pending-ci (требует `git push` и CI)
+    - ошибки реальные, записаны: нет ошибок
+  - Реестр `context/symbols.md`: 3 строки Platform, статус declared, этап 14
+  - Вывод линтера: `GREEN: 0 unknown symbols, 0 implemented без кода`
+  - Сборка: не выполнена (cargo недоступен в песочнице, §0.3)
+- **Не сделано:** зелёный CI на 3 ОС (требует `git push` и CI на ubuntu/macos/windows)
+- **Ошибки этапа:** —
+- **Открытые вопросы:** —
+- **Следующий этап:** 15, запуск: `этап 15: выполни и закрой`

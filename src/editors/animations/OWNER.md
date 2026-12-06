@@ -1,0 +1,1 @@
+Владелец: Editors (animations). Граница: не трогает ничего вне src/editors/animations/ и не вызывает символы вне context/symbols.md (линтер падает). Правка чужого контракта — только backlog/contract-request/editors.md.

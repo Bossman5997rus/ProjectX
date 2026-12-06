@@ -1,0 +1,18 @@
+[package]
+name = "engine-engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+engine-core = { path = "../src/core" }
+engine-render = { path = "../src/render" }
+engine-input = { path = "../src/input" }
+engine-camera = { path = "../src/camera" }
+engine-worldsim = { path = "../src/worldsim" }
+engine-lifesim = { path = "../src/lifesim" }
+engine-progression = { path = "../src/progression" }
+engine-skillsys = { path = "../src/skillsys" }
+engine-levelgen = { path = "../src/levelgen" }
+engine-perf = { path = "../src/perf" }
+serde = { workspace = true }
+serde_json = { workspace = true }

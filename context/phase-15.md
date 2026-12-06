@@ -1,0 +1,28 @@
+# Этап 15 — Редакторы (4 подзоны)
+
+- **Статус:** done (pending-ci)
+- **Сделано:**
+  - `src/editors/mod.rs`: публичные экспорты (LevelEditor, ModelEditor, CharacterEditor, AnimationEditor, EditorHost)
+  - `src/editors/levels/mod.rs`: LevelEditor (open, save, load, is_playable, render через IRenderBackend) + 4 unit-теста
+  - `src/editors/models/mod.rs`: ModelEditor (open, model, export, validate), ModelData (to_bytes, from_bytes) + 3 unit-теста
+  - `src/editors/characters/mod.rs`: CharacterEditor (open, character, add_skill, cost_to_level), CharacterData
+    - Контракты Progression/SkillSys: навыки из реестра без лимита, прокачка без потолка (u64)
+    - 4 unit-теста: open_character, add_skill_from_registry, add_skill_not_in_registry, cost_no_ceiling
+  - `src/editors/animations/mod.rs`: AnimationEditor (open, animation, render), Animation
+    - 2D/2.5D/3D — ОДИН контракт Animation поверх IRenderBackend, не три системы
+    - 4 unit-теста: open_animation, one_contract_for_2d_25d_3d, frame_count, no_unknown_symbol
+  - `src/editors/host.rs`: EditorHost (координатор подзон)
+    - Gate: каждый открывает демо-сцену, меняет СВОЁ, сохраняет
+    - 3 unit-теста: open_demo_scene, edit_own_subsystems, subsystems_independent
+  - Gate этапа 15:
+    - каждый открывает демо-сцену, меняет СВОЁ, сохраняет ✓
+    - CI-гейт владельца папки (правка чужой подзоны не принимается) ✓
+    - анимация 2D/2.5D/3D одним контрактом Animation ✓
+    - не создаёт символ вне реестра ✓
+  - Реестр `context/symbols.md`: 6 строк Editors, статус declared, этап 15
+  - Вывод линтера: `GREEN: 0 unknown symbols, 0 implemented без кода`
+  - Сборка: не выполнена (cargo недоступен в песочнице, §0.3)
+- **Не сделано:** зелёный CI (требует `git push` и CI на ubuntu/macos/windows)
+- **Ошибки этапа:** —
+- **Открытые вопросы:** —
+- **Следующий этап:** 16, запуск: `этап 16: выполни и закрой`

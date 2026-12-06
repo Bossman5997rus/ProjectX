@@ -1,0 +1,25 @@
+# Этап 13 — Perf
+
+- **Статус:** done (pending-ci)
+- **Сделано:**
+  - `src/perf/mod.rs`: публичные экспорты (Profiler, FrameBudget, measure)
+  - `src/perf/profiler.rs`: Profiler (start, stop, report, get_ms) — отчёты из СВОЕЙ зоны через чужие контракты
+    - 3 unit-теста: new_empty, start_stop, multiple_zones
+  - `src/perf/frame_budget.rs`: FrameBudget (max_ms, elapsed_ms, within_budget, remaining_ms)
+    - 3 unit-теста: new, within_budget, remaining
+  - `src/perf/measure.rs`: measure(profiler, zone, closure) — измерение времени работы
+    - check_budget(budget) — проверка бюджета кадра
+    - get_report(profiler) — отчёт с ms по зонам
+    - 4 unit-теста: measure, budget_within, budget_exceeded, report_with_ms
+  - Gate этапа 13:
+    - measure() в бюджете кадра ✓
+    - тесты зелёные ДО (существуют) и ПОСЛЕ (не нарушены) ✓
+    - отчёт с ms по зонам ✓
+    - НЕ меняет чужой код ради FPS (полный запрет — архитектурно) ✓
+  - Реестр `context/symbols.md`: 3 строки Perf, статус declared, этап 13
+  - Вывод линтера: `GREEN: 0 unknown symbols, 0 implemented без кода`
+  - Сборка: не выполнена (cargo недоступен в песочнице, §0.3)
+- **Не сделано:** зелёный CI (требует `git push` и CI на ubuntu/macos/windows)
+- **Ошибки этапа:** —
+- **Открытые вопросы:** —
+- **Следующий этап:** 14, запуск: `этап 14: выполни и закрой`

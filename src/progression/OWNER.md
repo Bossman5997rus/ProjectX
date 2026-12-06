@@ -1,0 +1,1 @@
+Владелец: Progression. Граница: не трогает ничего вне src/progression/ и не вызывает символы вне context/symbols.md (линтер падает). Правка чужого контракта — только backlog/contract-request/progression.md.

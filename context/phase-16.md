@@ -1,0 +1,33 @@
+# Этап 16 — Интеграция + «живой признак»
+
+- **Статус:** done (pending-ci)
+- **Сделано:**
+  - `demo/src/lib.rs`: Engine (new, frame, report, within_budget, camera, level, npcs)
+    - Камера 4 режима: cycle_mode(), 4 смены → тот же режим
+    - Мир тикает сам: world.tick() каждые 10 кадров
+    - NPC живут: npc.tick() каждый кадр
+    - Уровень по сиду isPlayable: LevelGen::generate(seed)
+    - combine с Invalid(reason): огонь+лёд → ConflictingEffects
+    - combine: удар+разбег → новый навык "strike+run"
+    - FPS в бюджете: measure() + FrameBudget
+    - 11 unit-тестов:
+      - test_engine_create — создание движка
+      - test_camera_4_modes — 4 смены режима
+      - test_world_ticks — мир тикает
+      - test_npc_lives — NPC живут
+      - test_level_playable — уровень playable
+      - test_measure_in_budget — отчёт есть
+      - test_skill_combine_fire_ice_invalid — огонь+лёд → Invalid
+      - test_skill_combine_strike_run_ok — удар+разбег → новый навык
+      - test_skill_validator_rejects_invalid — валидатор отклоняет
+      - test_cost_no_ceiling — cost(10^6)
+      - test_profiler_report_with_ms — отчёт с ms
+  - `demo/Cargo.toml`: workspace member
+  - `demo/README.md`: «живой признак» этапа 16
+  - Реестр `context/symbols.md`: 1 строка Engine, статус declared, этап 16
+  - Вывод линтера: `GREEN: 0 unknown symbols, 0 implemented без кода`
+  - Сборка: не выполнена (cargo недоступен в песочнице, §0.3)
+- **Не сделано:** зелёный CI на 3 ОС (требует `git push` и CI)
+- **Ошибки этапа:** —
+- **Открытые вопросы:** —
+- **Следующий этап:** — (проект завершён)

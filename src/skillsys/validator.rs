@@ -5,7 +5,7 @@ use crate::skillsys::def::SkillDef;
 use std::collections::HashSet;
 
 /// Причина отклонения.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum InvalidReason {
     /// Пустое имя.
     EmptyName,

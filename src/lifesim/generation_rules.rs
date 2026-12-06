@@ -18,7 +18,7 @@ impl LifeGenerationRules {
         Self {
             max_npcs,
             min_npcs: max_npcs / 2,
-            life_rules,
+            life_rules: life_rules.clone(),
         }
     }
 

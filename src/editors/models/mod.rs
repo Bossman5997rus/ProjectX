@@ -1,9 +1,10 @@
 /// ModelEditor: свой формат поверх Mesh, экспорт→валидатор→рантайм блоб.
 
 use crate::render::mesh::Mesh;
+use serde::{Deserialize, Serialize};
 
 /// Модель: меш + имя.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ModelData {
     /// Имя модели.
     pub name: String,

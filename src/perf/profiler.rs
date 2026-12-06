@@ -93,11 +93,11 @@ mod tests {
     fn test_multiple_zones() {
         let mut profiler = Profiler::new();
         profiler.start("core");
-        std::thread::sleep(std::time::Duration::from_millis(5));
+        std::thread::sleep(std::time::Duration::from_millis(50));
         profiler.stop("core");
 
         profiler.start("render");
-        std::thread::sleep(std::time::Duration::from_millis(15));
+        std::thread::sleep(std::time::Duration::from_millis(150));
         profiler.stop("render");
 
         let report = profiler.report();

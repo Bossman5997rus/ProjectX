@@ -141,7 +141,7 @@ mod tests {
 
     #[test]
     fn test_nvalid_skill_rejected_with_reason() {
-        /// Gate этапа 9: невалидный SkillDef отклонён с причиной.
+        // Gate этапа 9: невалидный SkillDef отклонён с причиной.
         let invalid_skills = vec![
             (SkillDef::new("", HashSet::new(), Vec::new()), InvalidReason::EmptyName),
             (SkillDef::new("fire", HashSet::new(), vec![
@@ -153,7 +153,7 @@ mod tests {
         for (skill, expected_reason) in invalid_skills {
             let existing = HashSet::new();
             let result = validate(&skill, &existing);
-            assert_eq!(result, Err(expected_reason), "Expected {:?} for {:?}", expected_reason, skill.name);
+            assert_eq!(result, Err(expected_reason.clone()), "Expected {:?} for {:?}", expected_reason, skill.name);
         }
     }
 }

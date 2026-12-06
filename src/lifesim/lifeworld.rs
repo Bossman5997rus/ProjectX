@@ -1,17 +1,15 @@
 /// Мир жизни: объединяет WorldSim + LifeSim для генерации.
 
-use crate::lifesim::npc::Npc;
-use crate::lifesim::needs::Needs;
-use crate::lifesim::generation_rules::LifeGenerationRules;
+use super::npc::Npc;
+use super::generation_rules::LifeGenerationRules;
 use crate::worldsim::world::World;
 use crate::worldsim::rules::WorldRules;
-use crate::worldsim::state::TileType as WorldTileType;
 
 /// Мир жизни: мир + NPC.
 pub struct LifeWorld {
     world: World,
     npcs: Vec<Npc>,
-    next_npc_id: u64,
+    pub next_npc_id: u64,
 }
 
 impl LifeWorld {

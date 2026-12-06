@@ -152,20 +152,15 @@ mod tests {
 
     #[test]
     fn test_combine_missing_prerequisite() {
-        /// Предусловия недостижимы.
+        // Предусловия недостижимы.
         let mut known = HashMap::new();
-        known.insert("fire".to_string(), make_skill("fire", HashSet::new(), vec![
-            Effect { name: "damage".to_string(), value: 10.0 },
-        ]));
-        known.insert("wind".to_string(), make_skill("wind", HashSet::new(), vec![
-            Effect { name: "speed".to_string(), value: 5.0 },
-        ]));
-
-        // fire требует "water" — которого нет
         known.insert("fire".to_string(), SkillDef::new("fire",
             vec!["water".to_string()].into_iter().collect(),
             vec![Effect { name: "damage".to_string(), value: 10.0 }],
         ));
+        known.insert("wind".to_string(), make_skill("wind", vec![
+            Effect { name: "speed".to_string(), value: 5.0 },
+        ]));
 
         let gen = SkillGenerator::new(known);
         let result = gen.combine("fire", "wind");

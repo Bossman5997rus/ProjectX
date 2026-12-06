@@ -57,7 +57,8 @@ impl LevelEditor {
                 for x in 0..level.width {
                     if let Some(&tile) = level.get_tile(x, y) {
                         // Рисуем через IRenderBackend — не напрямую
-                        let _ = (x, y, tile, backend);
+                        let _ = (x, y, tile);
+                        let _ = backend;
                     }
                 }
             }

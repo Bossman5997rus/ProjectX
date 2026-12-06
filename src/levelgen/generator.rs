@@ -37,13 +37,13 @@ impl LevelGen {
         }
 
         // Ставим спавн в верхнюю треть
-        let spawn_x = (seed % (WIDTH / 2)) + 1;
-        let spawn_y = (seed % (HEIGHT / 3)) + 1;
+        let spawn_x = ((seed % (WIDTH as u64 / 2)) + 1) as u32;
+        let spawn_y = ((seed % (HEIGHT as u64 / 3)) + 1) as u32;
         data.set_tile(spawn_x, spawn_y, TileType::Spawn);
 
         // Ставим выход в нижнюю треть
-        let exit_x = WIDTH - (seed % (WIDTH / 2)) - 2;
-        let exit_y = HEIGHT - (seed % (HEIGHT / 3)) - 2;
+        let exit_x = WIDTH - ((seed % (WIDTH as u64 / 2)) as u32) - 2;
+        let exit_y = HEIGHT - ((seed % (HEIGHT as u64 / 3)) as u32) - 2;
         data.set_tile(exit_x, exit_y, TileType::Exit);
 
         // Проверяем playable

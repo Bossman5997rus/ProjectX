@@ -1,7 +1,8 @@
 /// Спавн NPC: только через World::queryTile (реестр, не выдумка).
 /// Использует контракт WorldSim, не трогает напрямую.
 
-use crate::lifesim::npc::Npc;
+use super::npc::Npc;
+use crate::worldsim::state::TileType;
 use crate::worldsim::world::World;
 
 /// Спавнить NPC на пустой тайл.
@@ -11,7 +12,7 @@ pub fn spawn_npc(world: &mut World, id: u64, x: i32, y: i32) -> Option<Npc> {
     let tile = world.query_tile(x, y)?;
 
     // Спавним только на пустом тайле (не стена)
-    if tile.tile_type != crate::worldsim::TileType::Floor {
+    if tile.tile_type != TileType::Floor {
         return None;
     }
 
@@ -23,12 +24,13 @@ pub fn spawn_npc(world: &mut World, id: u64, x: i32, y: i32) -> Option<Npc> {
 pub fn spawn_npcs(world: &mut World, count: u32, start_id: u64) -> Vec<Npc> {
     let mut npcs = Vec::new();
     let mut id = start_id;
+    let count_u64 = count as u64;
 
     for _ in 0..count {
         // Простой спавн: перебираем тайлы
         for x in 1..world.state().width - 1 {
             for y in 1..world.state().height - 1 {
-                if id >= start_id + count {
+                if id >= start_id + count_u64 {
                     return npcs;
                 }
                 if let Some(npc) = spawn_npc(world, id, x, y) {

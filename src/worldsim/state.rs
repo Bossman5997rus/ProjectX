@@ -73,7 +73,7 @@ impl WorldState {
 
     /// Получить тайл по координатам.
     pub fn get_tile(&self, x: i32, y: i32) -> Option<&Tile> {
-        self.tiles.iter().find(|(tx, ty, _)| *tx == x && *ty == y)
+        self.tiles.iter().find(|(tx, ty, _)| *tx == x && *ty == y).map(|(_, _, tile)| tile)
     }
 
     /// Установить тайл.

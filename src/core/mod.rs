@@ -1,7 +1,5 @@
 pub mod scene;
 
-use serde::{Deserialize, Serialize};
-
 /// Идентификатор сущности. u64, потолка нет.
 pub type EntityId = u64;
 

@@ -1,3 +1,5 @@
+use super::key::KeyCode;
+
 /// Карта действий: имя → клавиши/мышь/геймпад.
 #[derive(Debug, Clone)]
 pub struct ActionMap {

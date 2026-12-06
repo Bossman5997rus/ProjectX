@@ -5,7 +5,7 @@
 use std::collections::HashSet;
 
 /// Эффект навыка.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Effect {
     /// Название эффекта.
     pub name: String,

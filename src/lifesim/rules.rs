@@ -1,6 +1,6 @@
 /// Правила жизни NPC: распорядок дня, приоритеты потребностей.
 
-use crate::lifesim::npc::NpcState;
+use super::npc::Npc;
 
 /// Приоритет потребности.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

@@ -22,7 +22,9 @@
       "Bash(mv *)",
       "Bash(cargo metadata *)",
       "Bash(git *)",
-      "Bash(mkdir *)"
+      "Bash(mkdir *)",
+      "Bash(python3 -c \"import sys; print(sys.stdin.read())\" *)",
+      "Bash(sed *)"
     ]
   },
   "$version": 4

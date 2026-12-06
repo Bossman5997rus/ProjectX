@@ -59,18 +59,19 @@ mod tests {
     #[test]
     fn test_read_write_temp() {
         let fs = FileSystem::new();
-        let path = "/tmp/engine_test_12345.txt";
+        let path = std::env::temp_dir().join("engine_test_12345.txt");
+        let path_str = path.to_str().unwrap();
         let data = b"hello world";
 
         // Записать
-        fs.write(path, data).unwrap();
-        assert!(fs.exists(path));
+        fs.write(path_str, data).unwrap();
+        assert!(fs.exists(path_str));
 
         // Прочитать
-        let read_data = fs.read(path).unwrap();
+        let read_data = fs.read(path_str).unwrap();
         assert_eq!(read_data, data);
 
         // Удалить (очистка)
-        let _ = std::fs::remove_file(path);
+        let _ = std::fs::remove_file(&path);
     }
 }
